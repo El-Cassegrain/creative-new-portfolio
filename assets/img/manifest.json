@@ -1,0 +1,191 @@
+{
+  "dribbble/dribbble-1": {
+    "width": 562,
+    "height": 339,
+    "widths": [
+      240,
+      360,
+      480,
+      562
+    ]
+  },
+  "dribbble/dribbble-2": {
+    "width": 483,
+    "height": 366,
+    "widths": [
+      240,
+      360,
+      480,
+      483
+    ]
+  },
+  "dribbble/dribbble-3": {
+    "width": 600,
+    "height": 519,
+    "widths": [
+      240,
+      360,
+      480,
+      600
+    ]
+  },
+  "dribbble/dribbble-4": {
+    "width": 465,
+    "height": 800,
+    "widths": [
+      240,
+      360,
+      465
+    ]
+  },
+  "dribbble/dribbble-5": {
+    "width": 440,
+    "height": 330,
+    "widths": [
+      240,
+      360,
+      440
+    ]
+  },
+  "fighter/fighter-1": {
+    "width": 256,
+    "height": 346,
+    "widths": [
+      240,
+      256
+    ]
+  },
+  "fighter/fighter-2": {
+    "width": 375,
+    "height": 530,
+    "widths": [
+      240,
+      360,
+      375
+    ]
+  },
+  "fighter/fighter-3": {
+    "width": 642,
+    "height": 304,
+    "widths": [
+      240,
+      360,
+      480,
+      640
+    ]
+  },
+  "fighter/fighter-4": {
+    "width": 432,
+    "height": 416,
+    "widths": [
+      240,
+      360,
+      432
+    ]
+  },
+  "fighter/fighter-5": {
+    "width": 551,
+    "height": 243,
+    "widths": [
+      240,
+      360,
+      480,
+      551
+    ]
+  },
+  "github/github-1": {
+    "width": 562,
+    "height": 339,
+    "widths": [
+      240,
+      360,
+      480,
+      562
+    ]
+  },
+  "github/github-2": {
+    "width": 465,
+    "height": 800,
+    "widths": [
+      240,
+      360,
+      465
+    ]
+  },
+  "github/github-3": {
+    "width": 483,
+    "height": 366,
+    "widths": [
+      240,
+      360,
+      480,
+      483
+    ]
+  },
+  "github/github-4": {
+    "width": 440,
+    "height": 330,
+    "widths": [
+      240,
+      360,
+      440
+    ]
+  },
+  "github/github-5": {
+    "width": 600,
+    "height": 519,
+    "widths": [
+      240,
+      360,
+      480,
+      600
+    ]
+  },
+  "poetry/poetry-1": {
+    "width": 467,
+    "height": 234,
+    "widths": [
+      240,
+      360,
+      467
+    ]
+  },
+  "poetry/poetry-2": {
+    "width": 600,
+    "height": 519,
+    "widths": [
+      240,
+      360,
+      480,
+      600
+    ]
+  },
+  "poetry/poetry-3": {
+    "width": 440,
+    "height": 330,
+    "widths": [
+      240,
+      360,
+      440
+    ]
+  },
+  "poetry/poetry-4": {
+    "width": 465,
+    "height": 800,
+    "widths": [
+      240,
+      360,
+      465
+    ]
+  },
+  "poetry/poetry-5": {
+    "width": 483,
+    "height": 483,
+    "widths": [
+      240,
+      360,
+      480,
+      483
+    ]
+  }
+}
