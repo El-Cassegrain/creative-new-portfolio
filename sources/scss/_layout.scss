@@ -1,0 +1,102 @@
+// Mise en page : en-tête, scène (collage d'images) et zone des facettes.
+@use 'tokens' as *;
+
+.site-header {
+  position: relative;
+  z-index: 40;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: fluid(20, 48) var(--gutter) 0;
+}
+
+.site-id__name {
+  font-size: fluid(17, 28);
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+}
+
+.site-id__role {
+  margin-top: 0.25em;
+  font-size: fluid(13, 18);
+  font-weight: 400;
+  color: var(--ink-dim);
+}
+
+// Bouton pause du défilement (WCAG 2.2.2) — cible ≥ 44 px
+.motion-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.875rem;
+  border: 1px solid rgba($ink, 0.28);
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--ink);
+  background: rgba($bg, 0.6);
+  backdrop-filter: blur(6px);
+  transition: border-color 0.2s, background-color 0.2s;
+
+  &[hidden] {
+    display: none;
+  }
+
+  &:hover {
+    border-color: var(--ink);
+  }
+
+  // Icône pause (deux barres) / lecture (triangle) dessinée en CSS
+  &__icon {
+    width: 0.75rem;
+    height: 0.875rem;
+    flex: none;
+    background: linear-gradient(90deg, currentColor 0 35%, transparent 35% 65%, currentColor 65%);
+  }
+
+  &[data-state='paused'] &__icon {
+    background: currentColor;
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+  }
+
+  @media (max-width: #{$bp-tablet - 0.01rem}) {
+    padding-inline: 0;
+    justify-content: center;
+
+    .motion-toggle__label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+}
+
+// La scène occupe tout l'espace libre ; les galeries s'y superposent
+// (positionnées par rapport à <main>, hauteur synchronisée par le JS).
+.layout {
+  position: relative;
+  z-index: 10;
+  display: grid;
+  grid-template-rows: minmax(16rem, 1fr) auto;
+  padding: 0 var(--gutter) fluid(28, 120);
+}
+
+.stage {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+}
+
+.stage__code {
+  font-size: fluid(15, 22);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  color: var(--ink);
+}

@@ -1,0 +1,47 @@
+// Jetons de design : couleurs des facettes, échelle fluide, points de rupture.
+// Tout est exposé en variables CSS dans _base.scss pour être lisible depuis le JS.
+@use 'sass:math';
+
+// Couleurs
+$bg: #1c1d23;
+$bg-deep: #0b0c10;
+$ink: #f0f2fa;
+$ink-dim: #919299; // $ink à 55 % sur $bg → 5,4:1
+$slogan: rgba(14, 15, 19, 0.32);
+
+// Chaque facette : couleur de marque (logo, bordures, curseur) et couleur de texte
+// (≥ 4,5:1 sur le fond). Seul le rouge a besoin d'être éclairci pour le texte.
+$facets: (
+  poetry: (brand: #d988cd, ink: #d988cd),
+  github: (brand: #00ff00, ink: #00ff00),
+  fighter: (brand: #ff0000, ink: #ff5252, shade: #e02424),
+  dribbble: (brand: #ffdf0e, ink: #ffdf0e),
+);
+
+// Points de rupture (mobile d'abord)
+$bp-tablet: 40rem; // 640 px : facettes en grille 2 × 2
+$bp-desktop: 75rem; // 1200 px : facettes sur une ligne
+
+@mixin from($bp) {
+  @media (min-width: $bp) {
+    @content;
+  }
+}
+
+/// Arrondit à 4 décimales pour garder un CSS lisible.
+@function round4($n) {
+  @return math.div(math.round($n * 10000), 10000);
+}
+
+/// px → rem
+@function rem($px) {
+  @return round4(math.div($px, 16)) * 1rem;
+}
+
+/// Taille fluide de $min à $max (en px) entre deux largeurs d'écran.
+/// fluid(16, 24) → clamp(1rem, 0.9018rem + 0.3636vw, 1.5rem)
+@function fluid($min, $max, $from: 360, $to: 2560) {
+  $slope: math.div($max - $min, $to - $from);
+  $intercept: $min - $slope * $from;
+  @return clamp(#{rem($min)}, #{rem($intercept)} + #{round4($slope * 100)}vw, #{rem($max)});
+}

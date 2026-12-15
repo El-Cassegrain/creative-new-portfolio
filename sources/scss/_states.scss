@@ -1,0 +1,83 @@
+// États pilotés par le JS : amélioration progressive, mode démo, mouvement réduit.
+// Sans JS (.no-js) : les liens restent visibles, les galeries restent cachées.
+@use 'tokens' as *;
+
+.js {
+  .facet__panel {
+    visibility: hidden;
+  }
+
+  .facet.is-active .facet__panel,
+  .facet.is-closing .facet__panel {
+    visibility: visible;
+  }
+
+  // Mobile : seul le lien de la facette ouverte prend de la place
+  @media (max-width: #{$bp-tablet - 0.01rem}) {
+    .facet:not(.is-active, .is-closing) .facet__panel {
+      display: none;
+    }
+  }
+
+  // Images chargées seulement après la première intention d'interaction
+  .facet__gallery {
+    display: none;
+  }
+
+  &.is-warm .facet__gallery {
+    display: block;
+  }
+
+  .logo,
+  .facet__gallery img {
+    visibility: hidden;
+  }
+}
+
+// Repli si GSAP n'a pas pu se charger : états instantanés en CSS
+.no-gsap {
+  .facet.is-active .logo,
+  .facet.is-active .facet__gallery img {
+    visibility: visible;
+  }
+
+  .facet__gallery img {
+    transform: translate(-50%, -50%);
+  }
+}
+
+.stage__hint {
+  margin-top: 0.75rem;
+  font-size: fluid(13, 16);
+  font-weight: 400;
+  text-align: center;
+  color: var(--ink-dim);
+
+  // Le survol suffit à la souris ; l'indice n'aide qu'au toucher
+  @media (hover: hover) and (pointer: fine) {
+    display: none;
+  }
+}
+
+// ?demo=1 : vitrine pour un shot Dribbble, sans aucun curseur
+.is-demo {
+  &,
+  * {
+    cursor: none !important;
+  }
+
+  .cursor,
+  .motion-toggle,
+  .stage__hint {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

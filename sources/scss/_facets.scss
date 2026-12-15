@@ -1,0 +1,254 @@
+// Facettes : mot XXL (bouton), logo révélé dans un cercle, lien et collage d'images.
+// Mobile : liste verticale. Tablette : grille 2 × 2. Desktop : une seule ligne.
+@use 'sass:list';
+@use 'sass:map';
+@use 'tokens' as *;
+
+.facets {
+  list-style: none;
+  display: grid;
+  gap: fluid(4, 12);
+  align-self: end;
+
+  @include from($bp-tablet) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: fluid(20, 48) fluid(16, 40);
+  }
+
+  @include from($bp-desktop) {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 0 var(--facet-gap);
+    --facet-gap: #{fluid(32, 112)};
+  }
+}
+
+.facet {
+  // Pas de position ici : la galerie se positionne par rapport à <main>.
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas: 'logo word' '. panel';
+  column-gap: 0.75rem;
+  align-items: center;
+  --focus-color: var(--facet-ink);
+
+  @each $name, $c in $facets {
+    &[data-facet='#{$name}'] {
+      --facet: var(--c-#{$name});
+      --facet-ink: var(--c-#{$name}-ink);
+      @if map.has-key($c, shade) {
+        --facet-shade: #{map.get($c, shade)};
+      }
+    }
+  }
+
+  @include from($bp-desktop) {
+    grid-template-columns: auto;
+    grid-template-areas: 'logo' 'word' 'panel';
+    justify-items: start;
+    row-gap: fluid(8, 20);
+  }
+}
+
+// Mot de la facette
+.facet__trigger {
+  grid-area: word;
+  position: relative;
+  z-index: 2;
+  justify-self: start;
+  padding: 0.08em 0.04em 0.14em;
+  font-size: clamp(2.75rem, 1rem + 8.4vw, 4.25rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
+  text-align: left;
+  color: var(--ink);
+  transition: color 0.35s var(--ease-out);
+
+  @include from($bp-tablet) {
+    font-size: clamp(2.75rem, 6.6vw, 5rem);
+  }
+
+  @include from($bp-desktop) {
+    font-size: clamp(3.4rem, 4.9vw, 7.5rem);
+  }
+
+  // Séparateur vertical entre les mots (desktop)
+  @include from($bp-desktop) {
+    .facet + .facet &::before {
+      content: '';
+      position: absolute;
+      left: calc(var(--facet-gap) / -2);
+      top: 35%;
+      height: 0.42em;
+      border-left: 1px solid rgba($ink, 0.45);
+    }
+  }
+}
+
+.facets.has-active .facet:not(.is-active) .facet__trigger {
+  color: var(--ink-dim);
+}
+
+.facet.is-active .facet__trigger {
+  color: var(--facet-ink);
+}
+
+// Logo dans un cercle : il monte depuis le bas à l'ouverture (GSAP)
+.facet__logo {
+  grid-area: logo;
+  width: fluid(40, 112);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+
+  @media (hover: none) {
+    box-shadow: inset 0 0 0 1px rgba($ink, 0.16);
+  }
+
+  @include from($bp-desktop) {
+    width: fluid(56, 112);
+  }
+}
+
+.logo {
+  width: 100%;
+  height: 100%;
+
+  &__bg {
+    fill: var(--facet);
+  }
+
+  &__fg {
+    fill: var(--logo-fg, #fff);
+  }
+
+  &__shade {
+    fill: var(--facet-shade, var(--facet));
+  }
+
+  // Calques de reflets des gants (repris du SVG d'origine)
+  .st2,
+  .st6 {
+    opacity: 0.2;
+  }
+
+  .st6 {
+    opacity: 0.1;
+  }
+
+  .st3 {
+    opacity: 0.7;
+    fill: #fff;
+  }
+
+  .st4 {
+    opacity: 0.2;
+    fill: #fff;
+  }
+
+  .st5 {
+    opacity: 0.1;
+    fill: #fff;
+  }
+}
+
+// Panneau : lien + galerie
+.facet__panel {
+  grid-area: panel;
+}
+
+.facet__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  min-height: 2.75rem;
+  margin-top: 0.25rem;
+  padding: 0.5rem 1.1rem;
+  border: 1px solid color-mix(in srgb, var(--facet) 55%, transparent);
+  border-radius: 999px;
+  font-size: fluid(13, 18);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--facet-ink);
+  transition: background-color 0.25s, border-color 0.25s;
+
+  &:hover {
+    border-color: var(--facet);
+    background: color-mix(in srgb, var(--facet) 14%, transparent);
+  }
+}
+
+.facet__arrow {
+  display: inline-block;
+  transition: transform 0.3s var(--ease-out);
+
+  .facet__link:hover &,
+  .facet__link:focus-visible & {
+    transform: translate(0.2em, -0.2em);
+  }
+}
+
+// Collage d'images : superposé à la scène
+.facet__gallery {
+  position: absolute;
+  top: 0;
+  height: var(--stage-h, 55%);
+  inset-inline: max(var(--gutter), calc((100% - 110rem) / 2));
+  z-index: 1;
+  pointer-events: none;
+
+  picture {
+    display: contents;
+  }
+
+  img {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: auto;
+    height: auto;
+    max-width: var(--w);
+    max-height: var(--h);
+    border: 3px solid var(--facet);
+    border-radius: 6px;
+    background: var(--bg);
+    box-shadow: 0 1.5rem 3rem -1rem rgba(0, 0, 0, 0.65);
+  }
+
+  // Emplacements (centre de chaque image) — mobile : grille 2 × 2 + une au centre
+  $slots-mobile: ((27%, 27%, 54%, 50%), (73%, 23%, 52%, 46%), (27%, 74%, 52%, 50%), (73%, 74%, 50%, 52%), (50%, 49%, 50%, 50%));
+  // Desktop : frise en quinconce
+  $slots-desktop: ((13%, 52%, 25%, 78%), (31%, 40%, 24%, 72%), (50%, 56%, 26%, 80%), (69%, 40%, 24%, 72%), (87%, 54%, 25%, 78%));
+
+  @for $i from 1 through 5 {
+    picture:nth-child(#{$i}) {
+      $s: list.nth($slots-mobile, $i);
+      --x: #{list.nth($s, 1)};
+      --y: #{list.nth($s, 2)};
+      --w: #{list.nth($s, 3)};
+      --h: #{list.nth($s, 4)};
+
+      @include from($bp-tablet) {
+        $d: list.nth($slots-desktop, $i);
+        --x: #{list.nth($d, 1)};
+        --y: #{list.nth($d, 2)};
+        --w: #{list.nth($d, 3)};
+        --h: #{list.nth($d, 4)};
+      }
+    }
+  }
+}
+
+// Écrans peu larges (4:3, tablette portrait, shot Dribbble 1600 × 1200) :
+// la scène est haute, on agrandit le collage.
+@media (min-width: $bp-tablet) and (max-aspect-ratio: 3 / 2) {
+  .facet__gallery picture:nth-child(n) {
+    --w: 30%;
+    --h: 82%;
+  }
+}
